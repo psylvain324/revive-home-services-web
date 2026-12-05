@@ -21,6 +21,7 @@ test("production build emits the complete customer-facing site", async () => {
     "dist/images/carpet-cleaning.jpg",
     "dist/images/hardwood-refinishing.jpg",
     "dist/images/lakeville-best.svg",
+    "dist/images/licensed-bonded-insured.webp",
     "dist/images/revice_homeservices_logo.jpeg",
     "dist/images/revive-co-logo-transparent.png",
     "dist/images/revive-co-logo.webp",
@@ -33,15 +34,31 @@ test("production build emits the complete customer-facing site", async () => {
 });
 
 test("metadata uses the correct Revive Co identity and booking-first message", async () => {
-  const [html, main] = await Promise.all([read("dist/index.html"), read("src/main.tsx")]);
+  const [html, main, app] = await Promise.all([read("dist/index.html"), read("src/main.tsx"), read("src/App.tsx")]);
   assert.match(html, /<title>Revive Co \| Residential &amp; Commercial Cleaning<\/title>/);
   assert.match(html, /https:\/\/www\.revivecoservices\.com\//);
   assert.match(html, /book securely online/i);
+  assert.match(html, /licensed and insured/i);
+  assert.match(app, /Licensed &amp; insured professional cleaning/);
+  assert.match(app, /Licensed &amp; Insured/);
+  assert.doesNotMatch(app, /Licensed, Bonded|licensed-bonded-insured|bonded and insured/i);
   assert.match(html, /images\/og-revive-co\.jpg/);
   assert.doesNotMatch(html, /service request|Twin Cities|revivecleanmn/i);
   for (const route of ["/book", "/contact", "/login", "/signup", "/reviews"]) assert.match(main, new RegExp(`"${route.replace("/", "\\/")}"`));
   assert.match(main, /noindex,nofollow/);
   assert.match(main, /link\[rel="canonical"\]/);
+});
+
+test("unfinished social profiles are not shown as customer-facing links", async () => {
+  const [app, chrome, bookingPage, builtHome] = await Promise.all([
+    read("src/App.tsx"),
+    read("src/SiteChrome.tsx"),
+    read("src/BookingKoalaPage.tsx"),
+    read("dist/index.html"),
+  ]);
+  const renderedSources = `${app}\n${chrome}\n${bookingPage}`;
+  assert.doesNotMatch(renderedSources, /href=["'{`][^\n]*(facebook|instagram|linkedin|tiktok|youtube|pinterest|threads\.net|x\.com|twitter\.com)/i);
+  assert.doesNotMatch(builtHome, /<a[^>]+href="[^"]*(facebook|instagram|linkedin|tiktok|youtube|pinterest|threads\.net|x\.com|twitter\.com)/i);
 });
 
 test("production build prerenders route-specific metadata for crawlers", async () => {
@@ -65,13 +82,15 @@ test("production build prerenders route-specific metadata for crawlers", async (
 });
 
 test("all BookingKoala experiences share one hardened embed implementation", async () => {
-  const [embed, page, app, chrome, main, analytics] = await Promise.all([
+  const [embed, page, app, chrome, main, analytics, tenantCss, tenantTheme] = await Promise.all([
     read("src/BookingKoalaEmbed.tsx"),
     read("src/BookingKoalaPage.tsx"),
     read("src/App.tsx"),
     read("src/SiteChrome.tsx"),
     read("src/main.tsx"),
     read("src/salesVision.ts"),
+    read("docs/bookingkoala-custom.css"),
+    read("docs/bookingkoala-theme.md"),
   ]);
 
   for (const path of [
@@ -96,6 +115,13 @@ test("all BookingKoala experiences share one hardened embed implementation", asy
   assert.match(embed, /allow=\{kind === "book" \? "payment"/);
   assert.doesNotMatch(embed, /window\.location\.search|new URLSearchParams/);
   assert.match(page, /Securely provided by BookingKoala/);
+  assert.match(embed, /booking-koala-embed--\$\{kind\}/);
+  assert.match(page, /booking-koala-section--\$\{kind\}/);
+  assert.match(tenantCss, /#bkIframe bk-features \.bk-list/);
+  assert.match(tenantCss, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(tenantCss, /\.tjs-tab--box__secondary \.tjs-tab__link\.active/);
+  assert.match(tenantTheme, /Save & Publish/);
+  assert.match(tenantTheme, /Service backed by our satisfaction promise/);
   assert.match(app, /<BookingKoalaEmbed kind="reviews" deferUntilVisible/);
   assert.match(app, /href="\/book"/);
   assert.match(chrome, /href="\/login"/);
@@ -286,6 +312,10 @@ test("privacy, terms, accessibility, sitemap, and robots match the new integrati
   assert.match(terms, /Bookings and Confirmation/);
   assert.doesNotMatch(terms, /not an appointment scheduler|does not reserve a date/);
   assert.match(accessibility, /direct-open link/);
+  for (const page of [privacy, terms, accessibility]) {
+    assert.match(page, /class="skip" href="#main"/);
+    assert.match(page, /:focus-visible/);
+  }
   for (const route of ["/book", "/contact", "/reviews"]) assert.ok(sitemap.includes(`revivecoservices.com${route}`));
   for (const route of ["/admin", "/booking/success", "/login", "/signup", "/thank-you.html"]) assert.ok(robots.includes(`Disallow: ${route}`));
 });

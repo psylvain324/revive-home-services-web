@@ -127,7 +127,8 @@ export function BookingKoalaEmbed({ deferUntilVisible = false, kind }: BookingKo
 
   return (
     <div
-      className={`booking-koala-embed${contentReady ? " is-loaded" : ""}${reviewsUnavailable ? " is-unavailable" : ""}`}
+      className={`booking-koala-embed booking-koala-embed--${kind}${contentReady ? " is-loaded" : ""}${reviewsUnavailable ? " is-unavailable" : ""}`}
+      data-embed-kind={kind}
       ref={containerRef}
       style={{ minHeight: definition.initialHeight }}
     >
@@ -170,7 +171,7 @@ export function BookingKoalaEmbed({ deferUntilVisible = false, kind }: BookingKo
       <div className="booking-koala-fallback">
         {resizeError && <p role="alert">Automatic form resizing is unavailable. The form remains scrollable below.</p>}
         <a href={source} target="_blank" rel="noopener noreferrer">
-          Open the {definition.fallbackLabel} securely in a new tab <span aria-hidden="true">↗</span>
+          Open the {definition.fallbackLabel} securely in a new tab
         </a>
       </div>
     </div>

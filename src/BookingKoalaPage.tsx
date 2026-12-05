@@ -61,7 +61,7 @@ export default function BookingKoalaPage({ kind }: { kind: BookingKoalaEmbedKind
             </div>
           </div>
         </section>
-        <section className="booking-koala-section" aria-label={content.eyebrow}>
+        <section className={`booking-koala-section booking-koala-section--${kind}`} aria-label={content.eyebrow}>
           <div className="container">
             <BookingKoalaEmbed kind={kind} />
           </div>

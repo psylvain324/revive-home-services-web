@@ -41,7 +41,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
     <header className={`site-header${compact ? " site-header-solid" : ""}${scrolled ? " is-scrolled" : ""}`}>
       <div className="container nav-row">
         <a className="brand" href="/#top" aria-label="Revive Co home">
-          <img src="/images/revive-homeservices-logo-compact.png" alt="Revive Co Residential and Commercial Services" width="320" height="320" decoding="async" />
+          <img src="/images/revive-homeservices-logo-compact.png" alt="" width="320" height="320" decoding="async" />
         </a>
         <div className="nav-center">
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -132,7 +132,7 @@ export function SiteFooter() {
           <a href="/accessibility.html">Accessibility</a>
         </div>
         <div className="creator-credit">
-          <img src="/images/phillip-sylvain.jpg" alt="Phillip Sylvain" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="/images/phillip-sylvain.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
           <p>Website created by <span>Phillip Sylvain</span> @{" "}<a href="https://salesvisionconsulting.com" target="_blank" rel="noreferrer" data-sv-action="sales-vision-credit">Sales Vision Consulting</a></p>
         </div>
       </div>

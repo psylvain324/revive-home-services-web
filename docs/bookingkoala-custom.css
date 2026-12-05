@@ -1,0 +1,241 @@
+/*
+ * Revive Co BookingKoala form theme
+ * Paste into: Website & Theme Builder > Design > Custom CSS
+ * Scope every rule to the embedded booking surface to avoid account-page drift.
+ */
+
+#bkIframe {
+  --revive-ink: #18271f;
+  --revive-ink-soft: #46564b;
+  --revive-forest: #2b4b37;
+  --revive-forest-dark: #13261a;
+  --revive-sage-light: #d7e2cf;
+  --revive-cream: #f1eadc;
+  --revive-paper: #fdfbf6;
+  --revive-gold: #bc8d4f;
+  --revive-line: rgba(39, 70, 51, .2);
+  color: var(--revive-ink);
+  background: var(--revive-paper);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* Service/industry tab row */
+#bkIframe > .text-center.pt-30.bg-white.min-height--50 {
+  min-height: 0 !important;
+  padding: 16px 16px 0 !important;
+  background: var(--revive-paper) !important;
+}
+
+#bkIframe .tjs-tab--box__secondary {
+  padding: 6px;
+  border: 1px solid var(--revive-line);
+  border-radius: 10px;
+  background: var(--revive-cream);
+  box-shadow: 0 6px 18px rgba(24, 39, 31, .06);
+}
+
+#bkIframe .tjs-tab--box__secondary .tjs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+#bkIframe .tjs-tab--box__secondary .tjs-tab__link {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--revive-forest-dark) !important;
+  background: transparent !important;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .01em;
+  text-align: center;
+  box-shadow: none;
+  --bk-tab-active-bg: var(--revive-forest) !important;
+  --bk-tab-active-color: #fff !important;
+  --bk-tab-bg: transparent !important;
+  --bk-tab-menu-color: var(--revive-forest-dark) !important;
+  --bk-tab-strip-active-color: var(--revive-gold) !important;
+}
+
+#bkIframe .tjs-tab--box__secondary .tjs-tab__link.active {
+  border-color: rgba(255, 255, 255, .22);
+  color: #fff !important;
+  background: var(--revive-forest) !important;
+  box-shadow: 0 5px 14px rgba(19, 38, 26, .18);
+}
+
+/* Main booking form controls */
+#bkIframe .bk-form-title {
+  color: var(--revive-forest-dark) !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(22px, 2.2vw, 28px) !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.02em;
+}
+
+#bkIframe input:not([type="radio"]):not([type="checkbox"]),
+#bkIframe select,
+#bkIframe textarea,
+#bkIframe .form-control,
+#bkIframe .form-select {
+  border-color: var(--revive-line) !important;
+  border-radius: 7px !important;
+  color: var(--revive-ink) !important;
+  background-color: #fff !important;
+  box-shadow: inset 0 1px 2px rgba(24, 39, 31, .025) !important;
+}
+
+#bkIframe input:focus,
+#bkIframe select:focus,
+#bkIframe textarea:focus,
+#bkIframe .form-control:focus,
+#bkIframe .form-select:focus {
+  border-color: var(--revive-gold) !important;
+  box-shadow: 0 0 0 3px rgba(188, 141, 79, .17) !important;
+}
+
+#bkIframe .btn-primary {
+  border-color: var(--revive-forest) !important;
+  border-radius: 7px !important;
+  color: #fff !important;
+  background: var(--revive-forest) !important;
+  box-shadow: 0 9px 22px rgba(19, 38, 26, .16) !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em;
+}
+
+#bkIframe .btn-primary:hover,
+#bkIframe .btn-primary:focus {
+  border-color: var(--revive-forest-dark) !important;
+  background: var(--revive-forest-dark) !important;
+}
+
+/* Compact, equal-height assurance feature grid */
+#bkIframe bk-features .tjs-feature {
+  padding: 28px 18px !important;
+  border-top: 1px solid var(--revive-line);
+  border-bottom: 1px solid var(--revive-line);
+  background: var(--revive-cream) !important;
+}
+
+#bkIframe bk-features .bk-list {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  margin: 0 !important;
+}
+
+#bkIframe bk-features .bk-list > [class*="col-"] {
+  width: auto !important;
+  max-width: none !important;
+  display: flex;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#bkIframe bk-features .bk-item {
+  width: 100%;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 13px;
+  align-items: center;
+  padding: 14px 15px;
+  border: 1px solid rgba(43, 75, 55, .15);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 6px 18px rgba(24, 39, 31, .055);
+}
+
+#bkIframe bk-features .bk-item-img {
+  width: 46px !important;
+  height: 46px !important;
+  display: grid !important;
+  place-items: center;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: var(--revive-forest) !important;
+  box-shadow: 0 5px 13px rgba(19, 38, 26, .14);
+}
+
+#bkIframe bk-features .bk-item-media {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .94;
+}
+
+#bkIframe bk-features .bk-item .text-center {
+  text-align: left !important;
+}
+
+#bkIframe bk-features .bk-item-title {
+  margin: 0 !important;
+  color: var(--revive-ink) !important;
+  font-family: "DM Sans", Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  line-height: 1.38 !important;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 991px) {
+  #bkIframe bk-features .bk-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  #bkIframe > .text-center.pt-30.bg-white.min-height--50 {
+    padding: 10px 10px 0 !important;
+  }
+
+  #bkIframe .tjs-tab--box__secondary .tjs-list,
+  #bkIframe bk-features .bk-list {
+    grid-template-columns: 1fr;
+  }
+
+  #bkIframe bk-features .tjs-feature {
+    padding: 20px 12px !important;
+  }
+
+  #bkIframe bk-features .bk-item {
+    min-height: 72px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 13px;
+  }
+
+  #bkIframe bk-features .bk-item-img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  #bkIframe bk-features .bk-item-media {
+    width: 21px !important;
+    height: 21px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bkIframe *,
+  #bkIframe *::before,
+  #bkIframe *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

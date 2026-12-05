@@ -68,7 +68,7 @@ npm run email:test
 
 Code integration alone does not configure the BookingKoala tenant. Before launch, an account owner must verify the following in BookingKoala:
 
-1. Correct the contact phone number, logo, social links, form instructions, terms, privacy text, and SMS/marketing consent wording.
+1. Correct the contact phone number, logo, form instructions, terms, privacy text, and SMS/marketing consent wording. Keep BookingKoala social icons hidden until Revive has approved live profile URLs.
 2. Confirm service areas, services, prices, extras, frequencies, taxes, availability, provider schedules, booking limits, cancellation rules, and notification templates.
 3. Connect and verify the intended payment processor and test any required 3DS2 flow.
 4. Remove sample customers, bookings, and reviews.
@@ -76,6 +76,7 @@ Code integration alone does not configure the BookingKoala tenant. Before launch
 6. Configure analytics and conversion events inside BookingKoala as well as on the host site; cross-origin iframe activity is not visible to host-page analytics.
 7. Run one controlled test booking and verify the customer confirmation, account dashboard, admin booking, email/SMS notifications, rescheduling/cancellation behavior, and payment behavior without charging a live card.
 8. Reconcile every in-flight booking and Stripe Checkout session from the retired website before launch; the private legacy status page intentionally does not infer payment success.
+9. Apply and verify the Revive form theme in [`docs/bookingkoala-theme.md`](docs/bookingkoala-theme.md), including both BookingKoala's separately edited desktop and mobile views.
 
 BookingKoala documents the supported third-party embeds in its [official embed guide](https://help.bookingkoala.com/help/embed-the-forms-on-your-existing-website).
 

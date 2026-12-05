@@ -83,6 +83,7 @@ const unusedDeployAssets = [
   "carpet-cleaning.jpg",
   "hardwood-refinishing.jpg",
   "lakeville-best.svg",
+  "licensed-bonded-insured.webp",
   "revice_homeservices_logo.jpeg",
   "revive-co-logo-transparent.png",
   "revive-co-logo.webp",

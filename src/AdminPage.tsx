@@ -184,7 +184,7 @@ export default function AdminPage() {
       <aside className="admin-sidebar">
         <a className="admin-logo" href="/"><img src="/images/revive-homeservices-logo-compact.png" alt="Revive Co" width="320" height="320" /></a>
         <nav aria-label="Admin navigation">
-          {navItems.map(([id, label]) => <button type="button" key={id} className={activeTab === id ? "active" : ""} onClick={() => setActiveTab(id)}><span aria-hidden="true">{id === "overview" ? "⌂" : id === "bookings" ? "▣" : id === "inquiries" ? "✉" : id === "availability" ? "◷" : id === "customers" ? "◎" : id === "expenses" ? "$" : "↗"}</span>{label}</button>)}
+          {navItems.map(([id, label]) => <button type="button" key={id} className={activeTab === id ? "active" : ""} onClick={() => setActiveTab(id)}><span aria-hidden="true">{id === "overview" ? "⌂" : id === "bookings" ? "▣" : id === "inquiries" ? "✉" : id === "availability" ? "◷" : id === "customers" ? "◎" : id === "expenses" ? "$" : "◆"}</span>{label}</button>)}
         </nav>
         <div className="admin-sidebar-footer"><span>Signed In</span><strong>{session.email}</strong><button type="button" onClick={logout}>Sign Out</button><small>Sales Vision Platform</small></div>
       </aside>
@@ -192,13 +192,13 @@ export default function AdminPage() {
       <main className="admin-main">
         <header className="admin-topbar">
           <div><p className="panel-kicker">Revive Co Operations</p><h1>{navItems.find(([id]) => id === activeTab)?.[1]}</h1></div>
-          <div className="admin-top-actions"><select value={range} onChange={(e) => refreshRange(Number(e.target.value))} aria-label="Reporting period"><option value={7}>Last 7 Days</option><option value={30}>Last 30 Days</option><option value={90}>Last 90 Days</option><option value={365}>Last Year</option></select><a className="button button-small" href="/book" target="_blank" rel="noopener noreferrer">Open Booking Form ↗</a></div>
+          <div className="admin-top-actions"><select value={range} onChange={(e) => refreshRange(Number(e.target.value))} aria-label="Reporting period"><option value={7}>Last 7 Days</option><option value={30}>Last 30 Days</option><option value={90}>Last 90 Days</option><option value={365}>Last Year</option></select><a className="button button-small" href="/book" target="_blank" rel="noopener noreferrer">Open Booking Form</a></div>
         </header>
         <div className="admin-alert admin-cutover" role="note">
           <div><strong>BookingKoala is the active booking system.</strong><p>Booking, inquiry, customer, and revenue records shown here are historical website data only. Manage current operations in BookingKoala.</p></div>
         </div>
-        {error && <div className="admin-alert error" role="alert">{error}<button onClick={() => setError("")}>×</button></div>}
-        {notice && <div className="admin-alert success" role="status">{notice}<button onClick={() => setNotice("")}>×</button></div>}
+        {error && <div className="admin-alert error" role="alert">{error}<button type="button" aria-label="Dismiss error" onClick={() => setError("")}>×</button></div>}
+        {notice && <div className="admin-alert success" role="status">{notice}<button type="button" aria-label="Dismiss notification" onClick={() => setNotice("")}>×</button></div>}
         {loading && <div className="admin-loading inline">Refreshing dashboard…</div>}
 
         {!loading && activeTab === "overview" && dashboard && (
@@ -212,7 +212,7 @@ export default function AdminPage() {
             <div className="dashboard-grid">
               <article className="admin-card revenue-chart-card">
                 <div className="card-heading"><div><span>Revenue</span><h2>Payments by Day</h2></div><strong>{formatMoney(dashboard.summary.grossRevenueCents)}</strong></div>
-                <div className="revenue-chart" aria-label="Revenue by day">
+                <div className="revenue-chart" role="img" aria-label="Revenue by day">
                   {dashboard.revenueByDay.map((item) => <div key={item.day} title={`${item.day}: ${formatMoney(item.revenueCents)}`}><span style={{ height: `${Math.max(3, (item.revenueCents / maxRevenue) * 100)}%` }} /><small>{item.day.slice(5)}</small></div>)}
                 </div>
               </article>
@@ -222,7 +222,7 @@ export default function AdminPage() {
               </article>
             </div>
             <article className="admin-card table-card">
-              <div className="card-heading"><div><span>Schedule</span><h2>Recent Bookings</h2></div><button type="button" onClick={() => setActiveTab("bookings")}>View All →</button></div>
+              <div className="card-heading"><div><span>Schedule</span><h2>Recent Bookings</h2></div><button type="button" onClick={() => setActiveTab("bookings")}>View All</button></div>
               <BookingTable bookings={dashboard.recentBookings} />
             </article>
           </section>
@@ -249,7 +249,7 @@ export default function AdminPage() {
             <article className="admin-card settings-card">
               <div className="card-heading"><div><span>System of Record</span><h2>BookingKoala Is Now Active.</h2></div></div>
               <p className="card-intro">Availability, services, pricing, extras, payments, taxes, providers, and notifications are now configured in BookingKoala. The retired website settings are no longer exposed here, preventing two systems from drifting out of sync.</p>
-              <a className="button" href="/book" target="_blank" rel="noopener noreferrer">Open Customer Booking Form ↗</a>
+              <a className="button" href="/book" target="_blank" rel="noopener noreferrer">Open Customer Booking Form</a>
             </article>
             <article className="admin-card settings-card">
               <div className="card-heading"><div><span>Server Email</span><h2>Resend Delivery Check.</h2></div></div>
@@ -267,7 +267,7 @@ export default function AdminPage() {
           <section className="admin-section">
             <div className="metric-grid metric-grid-3"><MetricCard label="Expenses logged" value={formatMoney(dashboard.summary.expenseCents)} note={`${dashboard.rangeDays}-day total`} /><MetricCard label="Entries in view" value={String(expenses.length)} note="Current filtered ledger entries" /><MetricCard label="Revenue source" value="BookingKoala" note="Not combined with this ledger" /></div>
             <p className="card-intro">This expense ledger is intentionally separate from BookingKoala revenue. Use an accounting system or reconciled export for profit and tax reporting.</p>
-            <div className="expense-grid"><article className="admin-card settings-card"><div className="card-heading"><div><span>Manual Entry</span><h2>Add Expense</h2></div></div><form className="expense-form" onSubmit={addExpense}><label>Date<input name="expenseDate" type="date" defaultValue={new Date().toISOString().slice(0, 10)} required /></label><div className="form-row"><label>Vendor<input name="vendor" required /></label><label>Category<select name="category"><option>Supplies</option><option>Labor</option><option>Vehicle</option><option>Equipment</option><option>Marketing</option><option>Insurance</option><option>Software</option><option>Professional services</option><option>Other</option></select></label></div><label>Description<input name="description" /></label><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required /></label><label className="consent-row"><input name="taxDeductible" type="checkbox" defaultChecked /><span>Mark as potentially tax-deductible</span></label><button className="button" type="submit">Save expense</button></form></article><article className="admin-card table-card"><div className="card-heading"><div><span>Ledger</span><h2>Recent Expenses</h2></div></div><div className="expense-list">{expenses.length === 0 && <p className="admin-empty">No expenses logged in this period.</p>}{expenses.map((expense) => <div key={expense.id}><span><strong>{expense.vendor}</strong><small>{expense.expenseDate} · {expense.category}{expense.taxDeductible ? " · Deductible" : ""}</small><em>{expense.description}</em></span><b>{formatMoney(expense.amountCents)}</b><button type="button" onClick={() => removeExpense(expense.id)}>×</button></div>)}</div></article></div>
+            <div className="expense-grid"><article className="admin-card settings-card"><div className="card-heading"><div><span>Manual Entry</span><h2>Add Expense</h2></div></div><form className="expense-form" onSubmit={addExpense}><label>Date<input name="expenseDate" type="date" defaultValue={new Date().toISOString().slice(0, 10)} required /></label><div className="form-row"><label>Vendor<input name="vendor" required /></label><label>Category<select name="category"><option>Supplies</option><option>Labor</option><option>Vehicle</option><option>Equipment</option><option>Marketing</option><option>Insurance</option><option>Software</option><option>Professional services</option><option>Other</option></select></label></div><label>Description<input name="description" /></label><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required /></label><label className="consent-row"><input name="taxDeductible" type="checkbox" defaultChecked /><span>Mark as potentially tax-deductible</span></label><button className="button" type="submit">Save expense</button></form></article><article className="admin-card table-card"><div className="card-heading"><div><span>Ledger</span><h2>Recent Expenses</h2></div></div><div className="expense-list">{expenses.length === 0 && <p className="admin-empty">No expenses logged in this period.</p>}{expenses.map((expense) => <div key={expense.id}><span><strong>{expense.vendor}</strong><small>{expense.expenseDate} · {expense.category}{expense.taxDeductible ? " · Deductible" : ""}</small><em>{expense.description}</em></span><b>{formatMoney(expense.amountCents)}</b><button type="button" aria-label={`Remove ${expense.vendor} expense from ${expense.expenseDate}`} onClick={() => removeExpense(expense.id)}>×</button></div>)}</div></article></div>
           </section>
         )}
 

@@ -1,6 +1,6 @@
 # Production readiness audit
 
-Audit date: November 16, 2026  
+Audit date: December 4, 2026
 Target: Netlify at `https://www.revivecoservices.com/`  
 Release decision: **Blocked by external configuration; application code passes the release gate.**
 
@@ -10,16 +10,17 @@ Release decision: **Blocked by external configuration; application code passes t
 | --- | --- | --- |
 | Type safety | Pass | `npm run check` |
 | Lint and accessibility rules | Pass | `npm run lint` |
-| Production build and contracts | Pass | `npm test` — 24 of 24 tests |
+| Production build and contracts | Pass | `npm test` — 25 of 25 tests |
 | Netlify build gate | Pass | `npm run build:netlify` runs lint, build, and all tests |
 | Netlify Functions packaging | Pass | 12 functions packaged with Netlify CLI 27.19.0 |
 | Admin login throttling | Pass | Packaged manifest contains 10 attempts per IP per 900 seconds |
 | Resend test throttling | Pass | Packaged manifest contains 2 attempts per IP per 3,600 seconds |
 | Production dependencies | Pass | `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities |
-| Full dependency graph | Advisory | 7 moderate `minimatch` findings are confined to lint/development tooling; no high or critical findings |
+| Full dependency graph | Pass | `npm audit --audit-level=high` reports 0 vulnerabilities after updating the TypeScript ESLint toolchain |
 | Secret scan | Pass | No high-confidence credential was found in tracked application files |
-| Responsive browser QA | Pass | No horizontal overflow at 390 px, 768 px, or 1,440 px widths |
+| Responsive browser QA | Pass | No horizontal overflow at 390 px, 768 px, or 1,440 px widths; mobile navigation and embedded-form sizing work at the tested breakpoints |
 | Host routes and interactions | Pass | Home, booking, login, signup, contact, reviews, admin, legal pages, FAQ, navigation, and 404 rendered correctly |
+| Social profiles | Pass | No unfinished social-media profile links render in host pages or built HTML; tenant social icons remain disabled pending approved URLs |
 | Review outage behavior | Pass | Empty vendor feed is replaced after the resize timeout by an accessible customer-facing fallback |
 | Resend library and endpoint | Pass with mocked provider | Fixed recipient, server-only key, authenticated endpoint, timeout, idempotency, sanitized errors, and security headers tested |
 
@@ -31,12 +32,13 @@ The local private Resend file is `.env.resend.local`, is ignored by Git, and has
 
 The host integration loads and resizes all five allowlisted embeds. The tenant content returned on the audit date still has production-blocking vendor configuration defects:
 
-- `/book` displays BookingKoala template instructions such as how a generic business can configure forms, providers, locations, and payment processing.
+- `/book` still displays production-blocking placeholder copy, including a generic BookingKoala setup explanation and visible `Lorem Ipsum` text.
 - Booking, login, signup, and contact surfaces render `undefinedundefinedundefinedundefined` in tenant footer content.
 - The contact form logs five BookingKoala plugin-install errors.
 - The live-reviews endpoint has no renderable review feed. The website now fails gracefully, but a production review feed still needs to be enabled and populated.
 - Several extras share the accessible name `extras`, and some vendor sign-up fields lack useful accessible names.
 - Pricing, frequencies, payment behavior, cancellation wording, consent language, notification templates, service areas, availability, and operational promises require account-owner approval.
+- The default **Home Cleaning** tab and assurance area still need the approved tenant theme applied. The scoped Revive stylesheet and exact publishing procedure are ready in [`bookingkoala-theme.md`](bookingkoala-theme.md), but they must be applied and published from the authenticated BookingKoala tenant.
 
 These issues are inside the cross-origin BookingKoala tenant and cannot be repaired by host-site code. Complete the tenant checklist in the main README, then run a controlled booking, contact, login, signup, reschedule/cancel, notification, and payment-processor test. Do not use a live card until the processor is intentionally placed in its approved test workflow.
 
@@ -59,13 +61,13 @@ References: [Resend Node.js sending guide](https://resend.com/docs/send-with-nod
 
 ### 3. Netlify site and production environment are not linked
 
-`.netlify/state.json` is `{}`. The correct Netlify site, database, environment variables, deploy contexts, and remote Function behavior therefore remain unverified. Link only the intended client site, initialize or attach its database, configure the required variables, and deploy a draft before production.
+`.netlify/state.json` is `{}` and the pinned Netlify CLI reports that no account is logged in. The correct Netlify site, database, environment variables, deploy contexts, and remote Function behavior therefore remain unverified. The local source gate and all 12 Function packages pass, but `netlify build --offline` cannot initialize the declared database without linked site context. Link only the intended client site, initialize or attach its database, configure the required variables, and deploy a draft before production.
 
 An older Git commit contained a hard-coded administrator credential. Even though the current source has no fallback credential, rotate that historical password anywhere it may have been used. Generate a new admin hash and an independent random session secret for this deployment.
 
 ### 4. Canonical DNS and TLS are broken
 
-On the audit date, `www.revivecoservices.com` pointed to the misspelled and unclaimed `revive-homservices.netlify.app`; the intended Netlify hostname is `revive-homeservices.netlify.app`. The apex and `www` hostnames did not pass canonical TLS validation.
+On December 4, 2026, `www.revivecoservices.com` still pointed to the misspelled and unclaimed `revive-homservices.netlify.app`; the intended Netlify hostname is `revive-homeservices.netlify.app`. Both the apex and `www` hostnames failed certificate-name validation, while the intended Netlify hostname returned HTTP 200 with the configured security headers.
 
 Remove the dangling target, attach both custom domains to the intended Netlify site, provision the certificate, select the primary-domain redirect, and retest DNS, TLS, redirects, headers, sitemap, robots, and every public route.
 

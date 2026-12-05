@@ -38,7 +38,7 @@ sanitizeCustomerQuery(window.location.pathname.replace(/\/$/, "") || "/");
 
 const metadata: Record<string, { description: string; title: string }> = {
   "/": {
-    description: "Professional residential and commercial cleaning from Revive Co. View services, read customer reviews, and book online.",
+    description: "Licensed and insured residential and commercial cleaning from Revive Co. View services, read customer reviews, and book online.",
     title: "Revive Co | Residential & Commercial Cleaning",
   },
   "/book": {

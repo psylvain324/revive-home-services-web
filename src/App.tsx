@@ -6,7 +6,6 @@ const services = [
   {
     id: "standard-cleaning",
     icon: "home" as SiteIconName,
-    number: "01",
     name: "Residential Cleaning",
     eyebrow: "A Reliable Everyday Reset",
     description: "Flexible one-time or recurring care built around your home's priorities.",
@@ -20,7 +19,6 @@ const services = [
   {
     id: "commercial-cleaning",
     icon: "building" as SiteIconName,
-    number: "02",
     name: "Commercial Cleaning",
     eyebrow: "Make a Polished First Impression",
     description: "Reliable cleaning plans for offices, storefronts, and shared workspaces.",
@@ -34,7 +32,6 @@ const services = [
   {
     id: "move-cleaning",
     icon: "key" as SiteIconName,
-    number: "03",
     name: "Move-In / Move-Out",
     eyebrow: "Start Fresh or Leave It Spotless",
     description: "Detail-focused cleaning for empty homes, turnovers, and property handoffs.",
@@ -48,7 +45,6 @@ const services = [
   {
     id: "post-construction-cleaning",
     icon: "sparkles" as SiteIconName,
-    number: "04",
     name: "Post-Construction",
     eyebrow: "From Jobsite to Move-In Ready",
     description: "Fine-dust and residue cleanup after renovations and new builds.",
@@ -80,13 +76,13 @@ function App() {
           <div className="container hero-content">
             <p className="eyebrow">Residential &amp; Commercial Cleaning</p>
             <h1 id="hero-title">Revive Your Space. <br /><em>Reclaim Your Time.</em></h1>
-            <p>Thoughtful, professional cleaning for homes, businesses, move-outs, and post-construction spaces. View services, see availability, and book securely online.</p>
+            <p>Licensed &amp; insured professional cleaning for homes, businesses, move-outs, and post-construction spaces. View services, see availability, and book securely online.</p>
             <div className="hero-actions">
               <a className="button" href="/book" data-sv-action="book-service" data-sv-label="hero">Book Online</a>
-              <a className="text-link" href={PHONE_LINK} data-sv-action="phone" data-sv-label="hero">Call {PHONE_DISPLAY} <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={PHONE_LINK} data-sv-action="phone" data-sv-label="hero">Call {PHONE_DISPLAY}</a>
             </div>
             <div className="trust-strip" aria-label="Service assurances">
-              <span>Licensed, Bonded &amp; Insured</span>
+              <span>Licensed &amp; Insured</span>
               <span>Professional Cleaning Team</span>
               <span>Personal, Reliable Follow-Through</span>
             </div>
@@ -113,14 +109,13 @@ function App() {
                 <article className="service-card" key={service.id}>
                   <div className="service-image">
                     <img src={service.image} srcSet={`${service.smallImage} 768w, ${service.image} ${service.width}w`} sizes="(max-width: 1100px) calc(100vw - 48px), 300px" alt={service.alt} width={service.width} height={service.height} loading="lazy" decoding="async" />
-                    <span aria-hidden="true">{service.number}</span>
                   </div>
                   <div className="service-copy">
                     <p className="service-eyebrow"><SiteIcon name={service.icon} />{service.eyebrow}</p>
                     <h3>{service.name}</h3>
                     <p>{service.description}</p>
                     <ul>{service.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-                    <a className="card-link" href="/book" data-sv-action="book-service" data-sv-label={service.id}>Book This Service <span aria-hidden="true">→</span></a>
+                    <a className="card-link" href="/book" data-sv-action="book-service" data-sv-label={service.id}>Book This Service</a>
                   </div>
                 </article>
               ))}
@@ -132,8 +127,9 @@ function App() {
           <div className="container why-grid">
             <div className="why-visual">
               <img className="why-photo" src="/images/commercial-cleaning.jpg" srcSet="/images/commercial-cleaning-768.jpg 768w, /images/commercial-cleaning.jpg 2048w" sizes="(max-width: 860px) calc(100vw - 34px), 520px" alt="Revive professional cleaning an office surface" width="2048" height="1152" loading="lazy" decoding="async" />
-              <div className="insured-badge">
-                <img src="/images/licensed-bonded-insured.webp" alt="Licensed, bonded and insured" width="478" height="478" loading="lazy" decoding="async" />
+              <div className="insured-badge" aria-label="Licensed and insured">
+                <SiteIcon name="sparkles" />
+                <strong>Licensed<br />&amp; Insured</strong>
               </div>
             </div>
             <div className="why-copy">
@@ -164,7 +160,7 @@ function App() {
               <li>Comprehensive and Transparent Pricing</li>
               <li>High Quality Work at an Affordable Price</li>
             </ul>
-            <a className="text-link" href="/book">Book a Service <span aria-hidden="true">→</span></a>
+            <a className="text-link" href="/book">Book a Service</a>
           </div>
         </section>
 
