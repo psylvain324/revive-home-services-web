@@ -1,6 +1,6 @@
 # Revive Co website
 
-Production React/Vite website for Revive Co, configured for Netlify and integrated directly with the company's BookingKoala tenant for booking, customer accounts, contact, and live reviews.
+Production React/Vite website for Revive Co, configured for Netlify and integrated directly with the company's BookingKoala tenant for booking, customer accounts, and contact.
 
 ## Customer experience
 
@@ -8,13 +8,12 @@ Production React/Vite website for Revive Co, configured for Netlify and integrat
 - `/login` — customer account sign-in
 - `/signup` — customer account creation
 - `/contact` — BookingKoala contact form
-- `/reviews` — full live-review page
-- `/#reviews` — lazily loaded live reviews on the home page
+- Reviews remain hidden from the homepage, navigation, footer, sitemap, and public routes until the BookingKoala tenant has real published feedback.
 - `/admin` — separate legacy Revive operations portal; it is not the customer login
 - `/booking/success` — private, non-embedded status guidance for customers returning from the retired Stripe checkout
 - `/thank-you.html` — private compatibility page for the retired contact form
 
-The integration is centralized in `src/BookingKoalaEmbed.tsx`. It uses a fixed, allowlisted BookingKoala origin, one configuration map for all five forms, a pinned and locally bundled responsive iframe controller with origin validation, accessible iframe titles, lazy loading for below-the-fold reviews, and direct-link fallbacks for browsers that restrict embedded authentication or payment flows.
+The integration is centralized in `src/BookingKoalaEmbed.tsx`. It uses a fixed, allowlisted BookingKoala origin, one configuration map for all five forms, a pinned and locally bundled responsive iframe controller with origin validation, accessible iframe titles, and direct-link fallbacks for browsers that restrict embedded authentication or payment flows. The empty review embed remains implemented but is not routed or rendered until customer feedback is available.
 
 The retired first-party booking, payment, availability, inquiry, settings, and Stripe webhook endpoints have been removed so there is only one public system of record: BookingKoala. Historical booking and inquiry records remain available read-only in the internal admin portal.
 

@@ -2,6 +2,8 @@
 
 The booking form is a secure, cross-origin BookingKoala iframe. Host-site CSS cannot reach inside it, by design. This keeps BookingKoala account and payment fields isolated from the Revive website. Internal form styling must therefore be published from the Revive BookingKoala account.
 
+The host currently clips the tenant's opening placeholder component and single-service **Home Cleaning** tab visually so customers do not see them while the tenant is being cleaned up. That crop is a temporary presentation safeguard: remove or hide those blocks in BookingKoala itself for the permanent, accessible fix, then remove the `--booking-intro-crop` rules from `src/styles.css` so future tenant changes cannot be cut off.
+
 ## Apply the prepared Revive theme
 
 1. Sign in to the Revive BookingKoala admin account.
@@ -36,6 +38,8 @@ To edit each item, hover over its text or image in the Book Now page, select **E
 
 ## Form cleanup while in the builder
 
+- Delete the opening component containing **Commercial and Post-Construction cleaning (coming soon)** and all `Lorem Ipsum` text.
+- Hide the single **Home Cleaning** tab row while it has no choice to present. Restore the prepared responsive tab treatment only if multiple customer-selectable industries are later published.
 - Remove the literal `undefinedundefinedundefinedundefined` output currently rendered below the form. This is tenant-generated markup, not host website text.
 - Hide all BookingKoala header/footer social icons until Revive has approved, active profile URLs; do not publish placeholder or empty social destinations.
 - Review the **Popular Questions** section and replace generic answers with approved Revive policies; reorder or hide questions that do not help conversion.
@@ -46,7 +50,7 @@ To edit each item, hover over its text or image in the Book Now page, select **E
 
 ## Acceptance checks
 
-- **Desktop (1280px+)**: Home Cleaning tab is centered and forest-colored; assurance features are one row of four equal-height compact cards.
+- **Desktop (1280px+)**: no placeholder introduction or redundant single-service tab is visible; assurance features are one row of four equal-height compact cards.
 - **Tablet (768–991px)**: assurance features are a balanced 2×2 grid.
 - **Mobile (320–575px)**: no horizontal scrolling; tabs and assurance features stack; input focus remains visible; primary action is full-width and readable.
 - **Accessibility**: text contrast meets WCAG AA, keyboard focus is visible, zoom to 200% remains usable, and reduced-motion preference is respected.

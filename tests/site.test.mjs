@@ -44,7 +44,8 @@ test("metadata uses the correct Revive Co identity and booking-first message", a
   assert.doesNotMatch(app, /Licensed, Bonded|licensed-bonded-insured|bonded and insured/i);
   assert.match(html, /images\/og-revive-co\.jpg/);
   assert.doesNotMatch(html, /service request|Twin Cities|revivecleanmn/i);
-  for (const route of ["/book", "/contact", "/login", "/signup", "/reviews"]) assert.match(main, new RegExp(`"${route.replace("/", "\\/")}"`));
+  for (const route of ["/book", "/contact", "/login", "/signup"]) assert.match(main, new RegExp(`"${route.replace("/", "\\/")}"`));
+  assert.doesNotMatch(main, /"\/reviews"/);
   assert.match(main, /noindex,nofollow/);
   assert.match(main, /link\[rel="canonical"\]/);
 });
@@ -68,7 +69,6 @@ test("production build prerenders route-specific metadata for crawlers", async (
     "booking/success": ["Previous Booking Status | Revive Co", "noindex,nofollow"],
     "contact": ["Contact Revive Co | Cleaning Services", "index,follow"],
     "login": ["Customer Login | Revive Co", "noindex,nofollow"],
-    "reviews": ["Customer Reviews | Revive Co", "index,follow"],
     "signup": ["Create Customer Account | Revive Co", "noindex,nofollow"],
   };
   for (const [route, [title, robots]] of Object.entries(expected)) {
@@ -82,12 +82,13 @@ test("production build prerenders route-specific metadata for crawlers", async (
 });
 
 test("all BookingKoala experiences share one hardened embed implementation", async () => {
-  const [embed, page, app, chrome, main, analytics, tenantCss, tenantTheme] = await Promise.all([
+  const [embed, page, app, chrome, main, styles, analytics, tenantCss, tenantTheme] = await Promise.all([
     read("src/BookingKoalaEmbed.tsx"),
     read("src/BookingKoalaPage.tsx"),
     read("src/App.tsx"),
     read("src/SiteChrome.tsx"),
     read("src/main.tsx"),
+    read("src/styles.css"),
     read("src/salesVision.ts"),
     read("docs/bookingkoala-custom.css"),
     read("docs/bookingkoala-theme.md"),
@@ -122,7 +123,10 @@ test("all BookingKoala experiences share one hardened embed implementation", asy
   assert.match(tenantCss, /\.tjs-tab--box__secondary \.tjs-tab__link\.active/);
   assert.match(tenantTheme, /Save & Publish/);
   assert.match(tenantTheme, /Service backed by our satisfaction promise/);
-  assert.match(app, /<BookingKoalaEmbed kind="reviews" deferUntilVisible/);
+  assert.doesNotMatch(app, /reviews-section|BookingKoalaEmbed/);
+  assert.doesNotMatch(chrome, /href="\/?#reviews"|href="\/reviews"/);
+  assert.match(styles, /--booking-intro-crop/);
+  assert.match(styles, /margin-top: calc\(0px - var\(--booking-intro-crop\)\)/);
   assert.match(app, /href="\/book"/);
   assert.match(chrome, /href="\/login"/);
   assert.match(chrome, /href="\/signup"/);
@@ -316,7 +320,8 @@ test("privacy, terms, accessibility, sitemap, and robots match the new integrati
     assert.match(page, /class="skip" href="#main"/);
     assert.match(page, /:focus-visible/);
   }
-  for (const route of ["/book", "/contact", "/reviews"]) assert.ok(sitemap.includes(`revivecoservices.com${route}`));
+  for (const route of ["/book", "/contact"]) assert.ok(sitemap.includes(`revivecoservices.com${route}`));
+  assert.ok(!sitemap.includes("revivecoservices.com/reviews"));
   for (const route of ["/admin", "/booking/success", "/login", "/signup", "/thank-you.html"]) assert.ok(robots.includes(`Disallow: ${route}`));
 });
 

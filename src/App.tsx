@@ -1,4 +1,3 @@
-import { BookingKoalaEmbed } from "./BookingKoalaEmbed";
 import { SiteIcon, type SiteIconName } from "./SiteIcon";
 import { PageShell, PHONE_DISPLAY, PHONE_LINK } from "./SiteChrome";
 
@@ -161,18 +160,6 @@ function App() {
               <li>High Quality Work at an Affordable Price</li>
             </ul>
             <a className="text-link" href="/book">Book a Service</a>
-          </div>
-        </section>
-
-        <section className="reviews-section" id="reviews" aria-labelledby="reviews-title">
-          <div className="container">
-            <div className="section-intro section-intro-centered">
-              <p className="eyebrow">Live Customer Feedback</p>
-              <h2 id="reviews-title">Hear From Revive Customers.</h2>
-              <p>Reviews shown here are collected through completed BookingKoala appointments.</p>
-            </div>
-            <BookingKoalaEmbed kind="reviews" deferUntilVisible />
-            <p className="reviews-empty-note">New feedback appears here after it is published to Revive&apos;s live review feed.</p>
           </div>
         </section>
 

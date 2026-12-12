@@ -29,11 +29,6 @@ const routes = {
     robots: "noindex,nofollow",
     title: "Customer Login | Revive Co",
   },
-  "/reviews": {
-    description: "Read live feedback from Revive Co cleaning customers.",
-    robots: "index,follow",
-    title: "Customer Reviews | Revive Co",
-  },
   "/signup": {
     description: "Create a Revive Co customer account to book and manage cleaning appointments.",
     robots: "noindex,nofollow",

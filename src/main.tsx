@@ -14,7 +14,6 @@ const embedRoutes: Record<string, BookingKoalaEmbedKind> = {
   "/book": "book",
   "/contact": "contact",
   "/login": "login",
-  "/reviews": "reviews",
   "/signup": "signup",
 };
 
@@ -38,7 +37,7 @@ sanitizeCustomerQuery(window.location.pathname.replace(/\/$/, "") || "/");
 
 const metadata: Record<string, { description: string; title: string }> = {
   "/": {
-    description: "Licensed and insured residential and commercial cleaning from Revive Co. View services, read customer reviews, and book online.",
+    description: "Licensed and insured residential and commercial cleaning from Revive Co. View services and book securely online.",
     title: "Revive Co | Residential & Commercial Cleaning",
   },
   "/book": {
@@ -56,10 +55,6 @@ const metadata: Record<string, { description: string; title: string }> = {
   "/login": {
     description: "Sign in to your Revive Co customer account to manage appointments and account details.",
     title: "Customer Login | Revive Co",
-  },
-  "/reviews": {
-    description: "Read live feedback from Revive Co cleaning customers.",
-    title: "Customer Reviews | Revive Co",
   },
   "/signup": {
     description: "Create a Revive Co customer account to book and manage cleaning appointments.",

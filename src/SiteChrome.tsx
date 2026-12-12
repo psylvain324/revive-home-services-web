@@ -47,7 +47,6 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
           <nav className="desktop-nav" aria-label="Primary navigation">
             <a href="/#services">Services</a>
             <a href="/#why-revive">Why Revive</a>
-            <a href="/#reviews">Reviews</a>
             <a href="/#faq">FAQ</a>
             <a href="/contact" data-sv-action="contact-form" data-sv-label="header">Contact</a>
           </nav>
@@ -73,7 +72,6 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
         <nav className="mobile-menu is-open" id="mobile-menu" aria-label="Mobile navigation">
           <a href="/#services" onClick={close}>Services</a>
           <a href="/#why-revive" onClick={close}>Why Revive</a>
-          <a href="/#reviews" onClick={close}>Reviews</a>
           <a href="/#faq" onClick={close}>FAQ</a>
           <a href="/contact" onClick={close} data-sv-action="contact-form" data-sv-label="mobile-menu">Contact</a>
           <a href={PHONE_LINK} onClick={close}>Call {PHONE_DISPLAY}</a>
@@ -111,7 +109,6 @@ export function SiteFooter() {
           <h3>Company</h3>
           <nav aria-label="Footer company links">
             <a href="/#why-revive">Why Revive</a>
-            <a href="/reviews">Customer Reviews</a>
             <a href="/#faq">FAQ</a>
             <a href="/contact" data-sv-action="contact-form" data-sv-label="footer">Contact</a>
             <a href="/login">Customer Login</a>

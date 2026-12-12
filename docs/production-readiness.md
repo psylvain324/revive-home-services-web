@@ -19,7 +19,7 @@ Release decision: **Blocked by external configuration; application code passes t
 | Full dependency graph | Pass | `npm audit --audit-level=high` reports 0 vulnerabilities after updating the TypeScript ESLint toolchain |
 | Secret scan | Pass | No high-confidence credential was found in tracked application files |
 | Responsive browser QA | Pass | No horizontal overflow at 390 px, 768 px, or 1,440 px widths; mobile navigation and embedded-form sizing work at the tested breakpoints |
-| Host routes and interactions | Pass | Home, booking, login, signup, contact, reviews, admin, legal pages, FAQ, navigation, and 404 rendered correctly |
+| Host routes and interactions | Pass | Home, booking, login, signup, contact, admin, legal pages, FAQ, navigation, and 404 rendered correctly; empty reviews are intentionally hidden |
 | Social profiles | Pass | No unfinished social-media profile links render in host pages or built HTML; tenant social icons remain disabled pending approved URLs |
 | Review outage behavior | Pass | Empty vendor feed is replaced after the resize timeout by an accessible customer-facing fallback |
 | Resend library and endpoint | Pass with mocked provider | Fixed recipient, server-only key, authenticated endpoint, timeout, idempotency, sanitized errors, and security headers tested |
@@ -35,7 +35,7 @@ The host integration loads and resizes all five allowlisted embeds. The tenant c
 - `/book` still displays production-blocking placeholder copy, including a generic BookingKoala setup explanation and visible `Lorem Ipsum` text.
 - Booking, login, signup, and contact surfaces render `undefinedundefinedundefinedundefined` in tenant footer content.
 - The contact form logs five BookingKoala plugin-install errors.
-- The live-reviews endpoint has no renderable review feed. The website now fails gracefully, but a production review feed still needs to be enabled and populated.
+- The live-reviews endpoint has no renderable review feed. Review navigation, sections, route metadata, and sitemap entries remain hidden until the tenant feed is enabled and populated.
 - Several extras share the accessible name `extras`, and some vendor sign-up fields lack useful accessible names.
 - Pricing, frequencies, payment behavior, cancellation wording, consent language, notification templates, service areas, availability, and operational promises require account-owner approval.
 - The default **Home Cleaning** tab and assurance area still need the approved tenant theme applied. The scoped Revive stylesheet and exact publishing procedure are ready in [`bookingkoala-theme.md`](bookingkoala-theme.md), but they must be applied and published from the authenticated BookingKoala tenant.
